@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /giftPages/{pageId} {
+      // Les pages sont lisibles par toute personne qui possède leur lien.
+      allow read: if true;
+      // Seul le navigateur qui a créé la page (authentification anonyme Firebase)
+      // peut créer/modifier son document. Aucun accès direct aux autres documents.
+      allow create: if request.auth != null
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['recipient','subtitle','gifts','ownerUid','createdAt','updatedAt'])
+        && request.resource.data.recipient is string
+        && request.resource.data.recipient.size() > 0
+        && request.resource.data.recipient.size() <= 24
+        && request.resource.data.subtitle is string
+        && request.resource.data.subtitle.size() <= 90
+        && request.resource.data.gifts is list
+        && request.resource.data.gifts.size() >= 1
+        && request.resource.data.gifts.size() <= 20;
+      allow update: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['recipient','subtitle','gifts','ownerUid','createdAt','updatedAt'])
+        && request.resource.data.recipient is string
+        && request.resource.data.recipient.size() > 0
+        && request.resource.data.recipient.size() <= 24
+        && request.resource.data.subtitle is string
+        && request.resource.data.subtitle.size() <= 90
+        && request.resource.data.gifts is list
+        && request.resource.data.gifts.size() >= 1
+        && request.resource.data.gifts.size() <= 20;
+      allow delete: if false;
+    }
+  }
+}

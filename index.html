@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3ecdf"><title>NOËL ♡</title>
+<style>
+:root{--bg:#f3ecdf;--paper:#fffaf2;--ink:#594939;--muted:#927e69;--line:rgba(107,83,59,.13);--accent:#80624d;--gift:#dfc9aa;--shadow:0 12px 35px rgba(79,58,39,.08)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,"Times New Roman",serif;background-color:var(--bg);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:18px 18px}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.wrap{width:min(900px,calc(100% - 30px));margin:auto;padding:30px 0 55px}
+header{text-align:center;margin:10px 0 27px}.eyebrow{font:10px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(38px,8vw,64px);font-weight:400;letter-spacing:.04em;margin:10px 0 6px}.heart{color:#a76c64}.subtitle{color:var(--muted);margin:0;font-size:16px}
+.panel{background:rgba(255,250,242,.96);border:1px solid rgba(133,105,77,.18);border-radius:22px;padding:clamp(18px,4vw,32px);box-shadow:var(--shadow)}
+.center{text-align:center}.hidden{display:none!important}.title{font-size:26px;font-weight:400;margin:0 0 8px}.muted{color:var(--muted);line-height:1.55}
+button.primary,button.soft{border:0;border-radius:99px;padding:13px 22px;transition:.18s}button.primary{background:var(--accent);color:#fffaf2}button.primary:hover{background:#6e523f;transform:translateY(-1px)}button.soft{background:#eee1cf;color:#654f3e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:13px;margin-top:24px}
+.gift{min-height:122px;border:1px solid rgba(121,92,65,.17);border-radius:17px;background:linear-gradient(145deg,#eadbc5,#d9c3a5);color:#654c38;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 5px 14px rgba(83,60,39,.07);transition:.18s}
+.gift:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(83,60,39,.12)}.gift .num{font-size:30px}.gift .emoji{font-size:24px}
+label{display:block;font:11px Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:14px 0 7px}
+input,textarea,select{width:100%;border:1px solid #dfd1bd;border-radius:12px;background:#fffdf8;color:var(--ink);padding:12px;outline:none}
+textarea{min-height:85px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:13px}.editor{border:1px solid #e6d9c7;background:#fffdf8;border-radius:15px;padding:14px;margin-top:12px}.editor h3{font-weight:400;margin:0}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}.notice{font:13px/1.5 Arial,sans-serif;background:#f4eadb;border-radius:12px;padding:13px;color:#705b48;margin-top:16px;overflow-wrap:anywhere}
+footer{text-align:center;color:#9a8876;font:10px Arial,sans-serif;letter-spacing:.15em;margin-top:24px}
+.modal{position:fixed;inset:0;background:#31271e66;display:grid;place-items:center;padding:18px;z-index:5}.modalbox{width:min(470px,100%);background:var(--paper);border-radius:22px;padding:28px;text-align:center;box-shadow:0 20px 70px #39281933}.modalbox h2{font-size:29px;font-weight:400}.modalbox p{white-space:pre-wrap;line-height:1.65;color:#756352}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#5e4b3b;color:white;padding:11px 17px;border-radius:99px;font:13px Arial,sans-serif;z-index:8}
+@media(max-width:580px){.row{grid-template-columns:1fr}.gift{min-height:108px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header><div class="eyebrow">Une petite attention pour les fêtes</div><h1 id="pageTitle">MAMAN <span class="heart">♡</span></h1><p class="subtitle" id="pageSubtitle">Une surprise t'attend...</p></header>
+<section id="landing" class="panel center hidden"><h2 class="title">Un peu de magie de Noël</h2><p class="muted">J'ai préparé quelques surprises rien que pour toi.<br>Prends le temps de les découvrir ♡</p><button class="primary" id="enterBtn">Accéder aux cadeaux</button></section>
+<section id="giftArea" class="panel hidden"><div class="center"><h2 class="title">Tes petites surprises</h2><p class="muted">Choisis un numéro pour découvrir ce qui se cache derrière.</p></div><div id="giftGrid" class="grid"></div></section>
+<section id="admin" class="panel hidden">
+<div class="center"><div class="eyebrow">Espace de création privé</div><h2 class="title">Prépare tes surprises</h2><p class="muted">Crée ta page, puis partage uniquement le lien cadeau.</p></div>
+<div class="row"><div><label for="recipient">Titre</label><input id="recipient" maxlength="24" value="MAMAN"></div><div><label for="subtitleInput">Message d'accueil</label><input id="subtitleInput" maxlength="90" value="Une surprise t'attend..."></div></div>
+<label for="count">Nombre de cadeaux</label><select id="count"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>12</option><option>15</option><option>20</option></select>
+<div id="editors"></div><div class="actions"><button class="soft" id="previewBtn">Prévisualiser</button><button class="primary" id="publishBtn">Terminer le site ♡</button></div><div id="result" class="notice hidden"></div>
+</section>
+<footer>FAIT AVEC ♡ POUR NOËL</footer>
+</main>
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="modalbox"><div id="modalEmoji" style="font-size:34px">🎁</div><h2 id="modalTitle">Une surprise</h2><p id="modalText"></p><button class="primary" id="closeModal">Continuer</button></div></div>
+<div id="toast" class="toast hidden"></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import { getFirestore, collection, doc, getDoc, setDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDWyrTUpq_o78-er9ItZqzLTWnXwriLIrU",
+  authDomain: "cadeau-db390.firebaseapp.com",
+  projectId: "cadeau-db390",
+  storageBucket: "cadeau-db390.firebasestorage.app",
+  messagingSenderId: "1089411099958",
+  appId: "1:1089411099958:web:f3ffc2bbf27f0386005797"
+};
+const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app);
+const params=new URLSearchParams(location.search), id=params.get("id"), isAdmin=params.get("mode")==="admin";
+const $=x=>document.getElementById(x); let uid=null, editingId=null, currentGifts=[];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(s){$("toast").textContent=s;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),2600)}
+function title(name,sub){$("pageTitle").innerHTML=`${esc(name)} <span class="heart">♡</span>`;$("pageSubtitle").textContent=sub||"Une surprise t'attend...";document.title=`${name} ♡ — Noël`}
+function makeEditors(){
+ const n=+$("count").value, host=$("editors"), prev=[...host.querySelectorAll(".editor")].map(e=>({emoji:e.querySelector(".em").value,hint:e.querySelector(".hint").value,text:e.querySelector(".txt").value}));
+ host.innerHTML="";
+ for(let i=0;i<n;i++){let g=prev[i]||{emoji:"🎁",hint:"",text:""};let e=document.createElement("div");e.className="editor";e.innerHTML=`<h3>Cadeau n° ${i+1}</h3><div class="row"><div><label>Emoji</label><input class="em" maxlength="8" value="${esc(g.emoji)}"></div><div><label>Indice</label><input class="hint" maxlength="140" value="${esc(g.hint)}" placeholder="Un petit indice..."></div></div><label>Contenu du cadeau</label><textarea class="txt" maxlength="1200" placeholder="Écris ici le cadeau ou ton message...">${esc(g.text)}</textarea>`;host.append(e)}
+}
+function collect(){return [...$("editors").querySelectorAll(".editor")].map((e,i)=>({number:i+1,emoji:e.querySelector(".em").value.trim()||"🎁",hint:e.querySelector(".hint").value.trim(),text:e.querySelector(".txt").value.trim()}))}
+function renderGifts(gs){currentGifts=gs||[];$("giftGrid").innerHTML="";currentGifts.forEach(g=>{let b=document.createElement("button");b.className="gift";b.innerHTML=`<span class="num">${g.number}</span><span class="emoji">${esc(g.emoji||"🎁")}</span>`;b.onclick=()=>{$("modalEmoji").textContent=g.emoji||"🎁";$("modalTitle").textContent=`Cadeau n° ${g.number}`;$("modalText").textContent=(g.hint?`Indice : ${g.hint}\n\n`:"")+(g.text||"Une jolie surprise t'attend !");$("modal").classList.remove("hidden")};$("giftGrid").append(b)})}
+$("closeModal").onclick=()=>$("modal").classList.add("hidden");
+$("enterBtn").onclick=()=>{$("landing").classList.add("hidden");$("giftArea").classList.remove("hidden")};
+$("count").onchange=makeEditors;
+$("previewBtn").onclick=()=>{title($("recipient").value,$("subtitleInput").value);renderGifts(collect());$("admin").classList.add("hidden");$("giftArea").classList.remove("hidden");toast("Aperçu de tes cadeaux")};
+
+async function publish(){
+ const recipient=$("recipient").value.trim().toUpperCase(), gifts=collect();
+ if(!recipient||gifts.some(g=>!g.text&&!g.hint)){toast("Ajoute un texte ou un indice à chaque cadeau.");return}
+ $("publishBtn").disabled=true;$("publishBtn").textContent="Enregistrement...";
+ try{
+  const data={recipient,subtitle:$("subtitleInput").value.trim(),gifts,ownerUid:uid,updatedAt:serverTimestamp()};
+  if(editingId){await updateDoc(doc(db,"giftPages",editingId),data)}
+  else{editingId=crypto.randomUUID().replaceAll("-","");await setDoc(doc(db,"giftPages",editingId),{...data,createdAt:serverTimestamp()})}
+  const publicUrl=`${location.origin}${location.pathname}?id=${editingId}`;
+  const adminUrl=`${location.origin}${location.pathname}?mode=admin&id=${editingId}`;
+  $("result").classList.remove("hidden");
+  $("result").innerHTML=`<strong>Ton site est prêt !</strong><br><br>Lien à envoyer :<input id="publicUrl" readonly value="${publicUrl}"><button class="soft" id="copyPublic">Copier le lien cadeau</button><p>Ton lien de départ privé (à garder sur cet appareil) :</p><input id="adminUrl" readonly value="${adminUrl}"><button class="soft" id="copyAdmin">Copier le lien de départ</button>`;
+  $("copyPublic").onclick=()=>navigator.clipboard.writeText(publicUrl).then(()=>toast("Lien cadeau copié !"));
+  $("copyAdmin").onclick=()=>navigator.clipboard.writeText(adminUrl).then(()=>toast("Lien copié !"));
+  toast("Cadeaux enregistrés !");
+ }catch(e){console.error(e);toast("Erreur Firebase : vérifie la configuration et les règles.");}
+ finally{$("publishBtn").disabled=false;$("publishBtn").textContent="Enregistrer / terminer ♡"}
+}
+$("publishBtn").onclick=publish;
+
+async function start(){
+ uid=auth.currentUser.uid;
+ if(id&&isAdmin){
+  const snap=await getDoc(doc(db,"giftPages",id));
+  if(!snap.exists()||snap.data().ownerUid!==uid){$("pageSubtitle").textContent="Lien de création indisponible sur cet appareil.";toast("Ouvre ton lien de départ dans le navigateur où tu as créé la page.");return}
+  const d=snap.data();editingId=id;$("recipient").value=d.recipient;$("subtitleInput").value=d.subtitle||"";$("count").value=String(d.gifts.length);makeEditors();
+  const els=[...$("editors").querySelectorAll(".editor")];d.gifts.forEach((g,i)=>{els[i].querySelector(".em").value=g.emoji||"🎁";els[i].querySelector(".hint").value=g.hint||"";els[i].querySelector(".txt").value=g.text||""});
+  $("publishBtn").textContent="Enregistrer les modifications ♡";$("admin").classList.remove("hidden");return;
+ }
+ if(id){
+  const snap=await getDoc(doc(db,"giftPages",id));
+  if(!snap.exists()){title("NOËL","Cette page cadeau est introuvable.");return}
+  const d=snap.data();title(d.recipient,d.subtitle);renderGifts(d.gifts);$("landing").classList.remove("hidden");return;
+ }
+ makeEditors();$("admin").classList.remove("hidden");
+}
+onAuthStateChanged(auth, user=>{
+ if(user){uid=user.uid;start().catch(e=>{console.error(e);toast("Erreur au chargement du site.")})}
+ else{signInAnonymously(auth).catch(e=>{console.error(e);toast("Active la connexion anonyme dans Firebase.")})}
+});
+</script>
+</body></html>
